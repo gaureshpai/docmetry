@@ -20,11 +20,37 @@ def extract_pdf_inspector(
     import pdf_inspector
     from pypdf import PdfReader
 
-    detected = pdf_inspector.detect_pdf_bytes(content)
-    count = int(detected.page_count)
+    reader = PdfReader(io.BytesIO(content))
+    count = len(reader.pages)
     if count > options.max_pages:
         raise ValueError(f"PDF has {count} pages, max is {options.max_pages}")
-    reader = PdfReader(io.BytesIO(content))
+    detected = pdf_inspector.detect_pdf_bytes(content)
+    if options.ocr == "always" or (
+        options.ocr == "auto" and (detected.page_count == 0 or detected.pdf_type == "scanned")
+    ):
+        from .provider_ocr import ocr_pdf_pages
+
+        pages = ocr_pdf_pages(content, options=options)
+        return DocumentArtifact(
+            document_id=document_id,
+            parser=ParserInfo(name="pdf-inspector", version="optional"),
+            media=MediaInfo(kind="pdf", pages=count),
+            pages=pages,
+            metadata={
+                "provider": "pdf-inspector",
+                "classification": str(detected.pdf_type),
+                "ocr": "rapidocr",
+            },
+        )
+    if options.ocr == "pages" and options.ocr_pages:
+        from .provider_ocr import ocr_pdf_pages
+
+        ocr_pages = ocr_pdf_pages(
+            content, options=options, page_numbers=options.ocr_pages
+        )
+        ocr_by_number = {page.number: page for page in ocr_pages}
+    else:
+        ocr_by_number = {}
     by_page: dict[int, list[object]] = {}
     for item in pdf_inspector.extract_text_with_positions_bytes(content):
         by_page.setdefault(int(getattr(item, "page", 0)), []).append(item)
@@ -59,7 +85,8 @@ def extract_pdf_inspector(
                 )
             )
         pages.append(
-            Page(
+            ocr_by_number.get(number)
+            or Page(
                 number=number, width=width, height=height, source="native", lines=lines
             )
         )

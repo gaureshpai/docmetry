@@ -519,122 +519,6 @@ wheels = [
 ]
 
 [[package]]
-name = "docmetry"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "numpy" },
-    { name = "pydantic" },
-    { name = "pyyaml" },
-    { name = "rapidfuzz" },
-    { name = "rich" },
-    { name = "typer" },
-]
-
-[package.optional-dependencies]
-all-providers = [
-    { name = "docling", extra = ["rapidocr"] },
-    { name = "firecrawl-anydoc" },
-    { name = "pdf-inspector" },
-    { name = "pdfminer-six" },
-    { name = "pdfplumber" },
-    { name = "pypdf" },
-    { name = "pypdfium2" },
-    { name = "rapidocr" },
-]
-anthropic = [
-    { name = "anthropic" },
-]
-dev = [
-    { name = "pytest" },
-    { name = "ruff" },
-]
-docling = [
-    { name = "docling", extra = ["rapidocr"] },
-    { name = "pypdfium2" },
-]
-extract = [
-    { name = "docling", extra = ["rapidocr"] },
-    { name = "pypdfium2" },
-]
-firecrawl = [
-    { name = "firecrawl-anydoc" },
-    { name = "pypdf" },
-]
-gemini = [
-    { name = "google-genai" },
-]
-openai = [
-    { name = "openai" },
-]
-pdf-inspector = [
-    { name = "pdf-inspector" },
-    { name = "pypdf" },
-    { name = "pypdfium2" },
-    { name = "rapidocr" },
-]
-pdfminer = [
-    { name = "pdfminer-six" },
-]
-pdfplumber = [
-    { name = "pdfplumber" },
-]
-pypdf = [
-    { name = "pypdf" },
-]
-semantic = [
-    { name = "anthropic" },
-    { name = "google-genai" },
-    { name = "openai" },
-]
-vision = [
-    { name = "google-genai" },
-    { name = "pypdfium2" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "anthropic", marker = "extra == 'anthropic'", specifier = ">=0.40" },
-    { name = "anthropic", marker = "extra == 'semantic'", specifier = ">=0.40" },
-    { name = "docling", extras = ["rapidocr"], marker = "extra == 'all-providers'", specifier = ">=2.15" },
-    { name = "docling", extras = ["rapidocr"], marker = "extra == 'docling'", specifier = ">=2.15" },
-    { name = "docling", extras = ["rapidocr"], marker = "extra == 'extract'", specifier = ">=2.15" },
-    { name = "firecrawl-anydoc", marker = "extra == 'all-providers'", specifier = ">=0.1.7" },
-    { name = "firecrawl-anydoc", marker = "extra == 'firecrawl'", specifier = ">=0.1.7" },
-    { name = "google-genai", marker = "extra == 'gemini'", specifier = ">=1.0" },
-    { name = "google-genai", marker = "extra == 'semantic'", specifier = ">=1.0" },
-    { name = "google-genai", marker = "extra == 'vision'", specifier = ">=1.0" },
-    { name = "numpy", specifier = ">=2.0" },
-    { name = "openai", marker = "extra == 'openai'", specifier = ">=1.0" },
-    { name = "openai", marker = "extra == 'semantic'", specifier = ">=1.0" },
-    { name = "pdf-inspector", marker = "extra == 'all-providers'", specifier = ">=0.2.6" },
-    { name = "pdf-inspector", marker = "extra == 'pdf-inspector'", specifier = ">=0.2.6" },
-    { name = "pdfminer-six", marker = "extra == 'all-providers'", specifier = ">=20231228" },
-    { name = "pdfminer-six", marker = "extra == 'pdfminer'", specifier = ">=20231228" },
-    { name = "pdfplumber", marker = "extra == 'all-providers'", specifier = ">=0.11" },
-    { name = "pdfplumber", marker = "extra == 'pdfplumber'", specifier = ">=0.11" },
-    { name = "pydantic", specifier = ">=2.7" },
-    { name = "pypdf", marker = "extra == 'all-providers'", specifier = ">=5" },
-    { name = "pypdf", marker = "extra == 'firecrawl'", specifier = ">=5" },
-    { name = "pypdf", marker = "extra == 'pdf-inspector'", specifier = ">=5" },
-    { name = "pypdf", marker = "extra == 'pypdf'", specifier = ">=5" },
-    { name = "pypdfium2", marker = "extra == 'all-providers'", specifier = ">=4" },
-    { name = "pypdfium2", marker = "extra == 'docling'", specifier = ">=4" },
-    { name = "pypdfium2", marker = "extra == 'extract'", specifier = ">=4" },
-    { name = "pypdfium2", marker = "extra == 'pdf-inspector'", specifier = ">=4" },
-    { name = "pypdfium2", marker = "extra == 'vision'", specifier = ">=4" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.2" },
-    { name = "pyyaml", specifier = ">=6.0" },
-    { name = "rapidfuzz", specifier = ">=3.9" },
-    { name = "rapidocr", marker = "extra == 'all-providers'", specifier = ">=3.9" },
-    { name = "rapidocr", marker = "extra == 'pdf-inspector'", specifier = ">=3.9" },
-    { name = "rich", specifier = ">=13.7" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.15,<0.16" },
-    { name = "typer", specifier = ">=0.12" },
-]
-provides-extras = ["extract", "docling", "pypdf", "pdfplumber", "pdfminer", "pdf-inspector", "firecrawl", "all-providers", "vision", "gemini", "openai", "anthropic", "semantic", "dev"]
-
-[[package]]
 name = "doclang"
 version = "0.7.3"
 source = { registry = "https://pypi.org/simple" }
@@ -806,6 +690,132 @@ standard = [
     { name = "typer" },
     { name = "websockets" },
 ]
+
+[[package]]
+name = "docmetry"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "numpy" },
+    { name = "pydantic" },
+    { name = "pyyaml" },
+    { name = "rapidfuzz" },
+    { name = "rich" },
+    { name = "typer" },
+]
+
+[package.optional-dependencies]
+all-providers = [
+    { name = "docling", extra = ["rapidocr"] },
+    { name = "firecrawl-anydoc" },
+    { name = "onnxruntime" },
+    { name = "pdf-inspector" },
+    { name = "pdfminer-six" },
+    { name = "pdfplumber" },
+    { name = "pypdf" },
+    { name = "pypdfium2" },
+    { name = "rapidocr" },
+]
+anthropic = [
+    { name = "anthropic" },
+]
+dev = [
+    { name = "pytest" },
+    { name = "ruff" },
+]
+docling = [
+    { name = "docling", extra = ["rapidocr"] },
+    { name = "pypdfium2" },
+]
+extract = [
+    { name = "docling", extra = ["rapidocr"] },
+    { name = "pypdfium2" },
+]
+firecrawl = [
+    { name = "firecrawl-anydoc" },
+    { name = "onnxruntime" },
+    { name = "pypdf" },
+    { name = "pypdfium2" },
+    { name = "rapidocr" },
+]
+gemini = [
+    { name = "google-genai" },
+]
+openai = [
+    { name = "openai" },
+]
+pdf-inspector = [
+    { name = "onnxruntime" },
+    { name = "pdf-inspector" },
+    { name = "pypdf" },
+    { name = "pypdfium2" },
+    { name = "rapidocr" },
+]
+pdfminer = [
+    { name = "pdfminer-six" },
+]
+pdfplumber = [
+    { name = "pdfplumber" },
+]
+pypdf = [
+    { name = "pypdf" },
+]
+semantic = [
+    { name = "anthropic" },
+    { name = "google-genai" },
+    { name = "openai" },
+]
+vision = [
+    { name = "google-genai" },
+    { name = "pypdfium2" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "anthropic", marker = "extra == 'anthropic'", specifier = ">=0.40" },
+    { name = "anthropic", marker = "extra == 'semantic'", specifier = ">=0.40" },
+    { name = "docling", extras = ["rapidocr"], marker = "extra == 'all-providers'", specifier = ">=2.15" },
+    { name = "docling", extras = ["rapidocr"], marker = "extra == 'docling'", specifier = ">=2.15" },
+    { name = "docling", extras = ["rapidocr"], marker = "extra == 'extract'", specifier = ">=2.15" },
+    { name = "firecrawl-anydoc", marker = "extra == 'all-providers'", specifier = ">=0.1.7" },
+    { name = "firecrawl-anydoc", marker = "extra == 'firecrawl'", specifier = ">=0.1.7" },
+    { name = "google-genai", marker = "extra == 'gemini'", specifier = ">=1.0" },
+    { name = "google-genai", marker = "extra == 'semantic'", specifier = ">=1.0" },
+    { name = "google-genai", marker = "extra == 'vision'", specifier = ">=1.0" },
+    { name = "numpy", specifier = ">=2.0" },
+    { name = "onnxruntime", marker = "extra == 'all-providers'", specifier = ">=1.17" },
+    { name = "onnxruntime", marker = "extra == 'firecrawl'", specifier = ">=1.17" },
+    { name = "onnxruntime", marker = "extra == 'pdf-inspector'", specifier = ">=1.17" },
+    { name = "openai", marker = "extra == 'openai'", specifier = ">=1.0" },
+    { name = "openai", marker = "extra == 'semantic'", specifier = ">=1.0" },
+    { name = "pdf-inspector", marker = "extra == 'all-providers'", specifier = ">=0.2.6" },
+    { name = "pdf-inspector", marker = "extra == 'pdf-inspector'", specifier = ">=0.2.6" },
+    { name = "pdfminer-six", marker = "extra == 'all-providers'", specifier = ">=20231228" },
+    { name = "pdfminer-six", marker = "extra == 'pdfminer'", specifier = ">=20231228" },
+    { name = "pdfplumber", marker = "extra == 'all-providers'", specifier = ">=0.11" },
+    { name = "pdfplumber", marker = "extra == 'pdfplumber'", specifier = ">=0.11" },
+    { name = "pydantic", specifier = ">=2.7" },
+    { name = "pypdf", marker = "extra == 'all-providers'", specifier = ">=5" },
+    { name = "pypdf", marker = "extra == 'firecrawl'", specifier = ">=5" },
+    { name = "pypdf", marker = "extra == 'pdf-inspector'", specifier = ">=5" },
+    { name = "pypdf", marker = "extra == 'pypdf'", specifier = ">=5" },
+    { name = "pypdfium2", marker = "extra == 'all-providers'", specifier = ">=4" },
+    { name = "pypdfium2", marker = "extra == 'docling'", specifier = ">=4" },
+    { name = "pypdfium2", marker = "extra == 'extract'", specifier = ">=4" },
+    { name = "pypdfium2", marker = "extra == 'firecrawl'", specifier = ">=4" },
+    { name = "pypdfium2", marker = "extra == 'pdf-inspector'", specifier = ">=4" },
+    { name = "pypdfium2", marker = "extra == 'vision'", specifier = ">=4" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.2" },
+    { name = "pyyaml", specifier = ">=6.0" },
+    { name = "rapidfuzz", specifier = ">=3.9" },
+    { name = "rapidocr", marker = "extra == 'all-providers'", specifier = ">=3.9" },
+    { name = "rapidocr", marker = "extra == 'firecrawl'", specifier = ">=3.9" },
+    { name = "rapidocr", marker = "extra == 'pdf-inspector'", specifier = ">=3.9" },
+    { name = "rich", specifier = ">=13.7" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.15,<0.16" },
+    { name = "typer", specifier = ">=0.12" },
+]
+provides-extras = ["extract", "docling", "pypdf", "pdfplumber", "pdfminer", "pdf-inspector", "firecrawl", "all-providers", "vision", "gemini", "openai", "anthropic", "semantic", "dev"]
 
 [[package]]
 name = "docstring-parser"

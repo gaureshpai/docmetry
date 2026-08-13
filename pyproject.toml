@@ -22,12 +22,12 @@ docling = ["docling[rapidocr]>=2.15", "pypdfium2>=4"]
 pypdf = ["pypdf>=5"]
 pdfplumber = ["pdfplumber>=0.11"]
 pdfminer = ["pdfminer.six>=20231228"]
-pdf-inspector = ["pdf-inspector>=0.2.6", "pypdf>=5", "pypdfium2>=4", "rapidocr>=3.9"]
-firecrawl = ["firecrawl-anydoc>=0.1.7", "pypdf>=5"]
+pdf-inspector = ["pdf-inspector>=0.2.6", "pypdf>=5", "pypdfium2>=4", "rapidocr>=3.9", "onnxruntime>=1.17"]
+firecrawl = ["firecrawl-anydoc>=0.1.7", "pypdf>=5", "pypdfium2>=4", "rapidocr>=3.9", "onnxruntime>=1.17"]
 all-providers = [
     "docling[rapidocr]>=2.15", "pypdfium2>=4", "pypdf>=5",
     "pdfplumber>=0.11", "pdfminer.six>=20231228",
-    "pdf-inspector>=0.2.6", "rapidocr>=3.9", "firecrawl-anydoc>=0.1.7",
+    "pdf-inspector>=0.2.6", "rapidocr>=3.9", "onnxruntime>=1.17", "firecrawl-anydoc>=0.1.7",
 ]
 vision = [
     "google-genai>=1.0",

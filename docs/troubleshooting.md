@@ -14,5 +14,25 @@ not ask a hosted answer judge to create replacement ground truth.
 `SKIPPED` means the dataset has no cases for that stage. Add ground-truth cases
 before treating that stage as a quality signal.
 
+For scanned or image-heavy PDFs, use the normal extraction command with
+`--ocr auto` (the default):
+
+```bash
+docmetry extract --input document.pdf --output outputs --provider pdf-inspector
+docmetry extract --input document.pdf --output outputs --provider firecrawl
+```
+
+PDF Inspector and Firecrawl/AnyDoc classify this kind of file differently from
+native-text PDFs. Docmetry uses local RapidOCR when needed and records
+`extraction_mode` or `ocr` in the artifact metadata. Install the provider extra
+to get the OCR runtime; Firecrawl includes it automatically:
+
+```bash
+pip install "docmetry[firecrawl]"
+```
+
+Use `--ocr never` to preserve the provider's native-only behavior and expose a
+scanned-PDF failure instead of running local OCR.
+
 For reproducibility, keep the generated `manifest.json` with reports. It
 records the input hash, provider, package versions, and extraction options.
