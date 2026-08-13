@@ -1,0 +1,4 @@
+interface:
+  display_name: "Docmetry PDF Evaluation"
+  short_description: "Run local PDF provider benchmarks and eval reports"
+  default_prompt: "Run the local docmetry benchmark, compare all PDF providers, and summarize the evidence-backed winner."
