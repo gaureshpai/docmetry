@@ -41,6 +41,10 @@ For a request such as “benchmark this PDF”:
 Do not make the user choose output subdirectories or provider-specific files.
 Derive them from the run directory and document stem.
 
+Every benchmark writes both `summary.json` and `summary.md`. Read the Markdown
+first for human-checkable provider tables and recommendations; use the JSON for
+exact machine-readable fields. The Markdown also embeds the exact JSON payload.
+
 ## Question generation
 
 The active agent writes the questions. Do not delegate question authoring to a
@@ -116,4 +120,4 @@ tie-breakers. Report, for every provider:
   rubric.
 
 Before finishing, confirm that runtime files remain outside Git, deterministic
-evaluation ran first, and all failures are explicit.
+evaluation ran first, all failures are explicit, and both summary files exist.

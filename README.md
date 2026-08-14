@@ -131,7 +131,8 @@ python3 scripts/benchmark_providers.py \
 ```
 
 This writes ignored, repository-local output with one bundle per provider/PDF,
-artifact-integrity metrics, and `summary.json`. Add
+artifact-integrity metrics, `summary.json`, and a tabular `summary.md` that
+embeds the same JSON for human and agent review. Add
 `--questions <QUESTIONS_DIR>` when authored or previously generated question
 files are available to enable evidence metrics. The no-questions path requires
 no model API key.

@@ -2,7 +2,8 @@
 
 The shared `docmetry-eval` skill teaches Codex and Claude Code how to use the
 local `docmetry` workflow. It generates the runtime question file, runs
-extraction and deterministic evaluation, and interprets results. It does not
+extraction and deterministic evaluation, and writes tabular `summary.md` plus
+machine-readable `summary.json` results. It does not
 host extraction or evaluation and does not make API calls unless a semantic
 answer adapter is explicitly selected.
 
