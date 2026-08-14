@@ -324,6 +324,182 @@ def run_deterministic(
     return results
 
 
+def markdown_cell(value: object) -> str:
+    """Render a value safely inside a Markdown table cell."""
+    return str(value).replace("|", "\\|").replace("\n", " ").strip()
+
+
+def percentage(value: object) -> str:
+    """Format a metric ratio for quick human comparison."""
+    if not isinstance(value, (float, int)):
+        return "-"
+    return f"{float(value):.1%}"
+
+
+def write_markdown_summary(summary: dict[str, object], path: Path) -> None:
+    """Write a human-readable report with the exact machine-readable payload."""
+    extractions = summary.get("extractions", [])
+    deterministic = summary.get("deterministic", [])
+    evaluations = summary.get("evaluations", [])
+    providers = summary.get("providers", [])
+
+    extraction_rows = [
+        "| Provider | Document | Status | Pages | Characters | Chunks | Duration (s) |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for record in extractions if isinstance(extractions, list) else []:
+        if not isinstance(record, dict):
+            continue
+        extraction_rows.append(
+            "| "
+            + " | ".join(
+                markdown_cell(record.get(key, "-"))
+                for key in (
+                    "provider",
+                    "document",
+                    "status",
+                    "pages",
+                    "characters",
+                    "chunks",
+                    "duration_seconds",
+                )
+            )
+            + " |"
+        )
+
+    deterministic_rows = [
+        "| Provider | Document | Status | Integrity | Evidence recall | Answer recall | Page coverage | Characters | Provenance chunks |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    successful_deterministic: list[dict[str, object]] = []
+    for record in deterministic if isinstance(deterministic, list) else []:
+        if not isinstance(record, dict):
+            continue
+        if record.get("status") in {"ok", "artifact_only"}:
+            successful_deterministic.append(record)
+        deterministic_rows.append(
+            "| "
+            + " | ".join(
+                (
+                    percentage(record.get("artifact_integrity"))
+                    if key == "artifact_integrity"
+                    else percentage(record.get(key))
+                    if key
+                    in {
+                        "evidence_recall",
+                        "answer_token_recall",
+                        "source_page_coverage",
+                    }
+                    else markdown_cell(record.get(key, "-"))
+                )
+                for key in (
+                    "provider",
+                    "document",
+                    "status",
+                    "artifact_integrity",
+                    "evidence_recall",
+                    "answer_token_recall",
+                    "source_page_coverage",
+                    "characters",
+                    "chunks_with_provenance",
+                )
+            )
+            + " |"
+        )
+
+    best_results: list[dict[str, object]] = []
+    if successful_deterministic:
+        best_score = max(
+            successful_deterministic,
+            key=lambda record: (
+                float(record.get("evidence_recall", 0.0)),
+                float(record.get("source_page_coverage", 0.0)),
+                float(record.get("answer_token_recall", 0.0)),
+            ),
+        )
+        score = (
+            float(best_score.get("evidence_recall", 0.0)),
+            float(best_score.get("source_page_coverage", 0.0)),
+            float(best_score.get("answer_token_recall", 0.0)),
+        )
+        best_results = [
+            record
+            for record in successful_deterministic
+            if (
+                float(record.get("evidence_recall", 0.0)),
+                float(record.get("source_page_coverage", 0.0)),
+                float(record.get("answer_token_recall", 0.0)),
+            )
+            == score
+        ]
+    recommendation = (
+        "No successful deterministic provider result was recorded."
+        if not best_results
+        else (
+            "Top deterministic result(s): "
+            f"{', '.join(str(record.get('provider', '-')) for record in best_results)} "
+            f"({percentage(best_results[0].get('evidence_recall'))} evidence recall, "
+            f"{percentage(best_results[0].get('source_page_coverage'))} page coverage)."
+        )
+    )
+
+    evaluation_rows = [
+        "| Judge | Provider | Document | Status | Mean score |",
+        "|---|---|---|---:|---:|",
+    ]
+    for record in evaluations if isinstance(evaluations, list) else []:
+        if not isinstance(record, dict):
+            continue
+        evaluation_rows.append(
+            "| "
+            + " | ".join(
+                markdown_cell(record.get(key, "-"))
+                for key in ("judge_provider", "provider", "document", "status")
+            )
+            + " | "
+            + percentage(record.get("mean_score"))
+            + " |"
+        )
+    if len(evaluation_rows) == 2:
+        evaluation_rows.append("| - | - | - | not run | - |")
+
+    json_payload = json.dumps(summary, indent=2, ensure_ascii=False)
+    lines = [
+        "# Docmetry benchmark result",
+        "",
+        f"- Corpus: `{markdown_cell(summary.get('corpus', '-'))}`",
+        f"- Documents: {markdown_cell(summary.get('documents', '-'))}",
+        f"- Providers: {markdown_cell(', '.join(map(str, providers)))}",
+        f"- Questions copied: {markdown_cell(summary.get('questions_copied', 0))}",
+        "",
+        "## Recommendation",
+        "",
+        recommendation,
+        "",
+        "## Extraction",
+        "",
+        *extraction_rows,
+        "",
+        "## Deterministic evaluation",
+        "",
+        *deterministic_rows,
+        "",
+        "## Semantic evaluation",
+        "",
+        *evaluation_rows,
+        "",
+        "## Machine-readable JSON",
+        "",
+        "This is the exact payload written to `summary.json`.",
+        "",
+        "```json",
+        json_payload,
+        "```",
+        "",
+    ]
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, required=True)
@@ -424,6 +600,7 @@ def main() -> int:
     summary_path.write_text(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
+    write_markdown_summary(summary, args.output / "summary.md")
     print(f"saved benchmark to {args.output}")
     return 0
 
