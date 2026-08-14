@@ -1,0 +1,4 @@
+interface:
+  display_name: "Docmetry PDF Evaluation"
+  short_description: "Run local PDF extraction and evals"
+  default_prompt: "Use $docmetry-eval to benchmark this PDF and summarize the evidence-backed provider result."
