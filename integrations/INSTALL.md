@@ -11,6 +11,7 @@ answer adapter is explicitly selected.
 Install the one shared skill into Codex:
 
 ```bash
+mkdir -p ~/.codex/skills
 cp -R integrations/shared/docmetry-eval ~/.codex/skills/
 ```
 

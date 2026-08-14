@@ -161,6 +161,7 @@ cases outside Git. The JSONL schema is documented in the
 [`docmetry-eval` skill](integrations/shared/docmetry-eval/SKILL.md).
 
 ```bash
+mkdir -p ~/.codex/skills
 cp -R integrations/shared/docmetry-eval ~/.codex/skills/
 # Or copy the same folder into Claude Code's skills directory.
 
