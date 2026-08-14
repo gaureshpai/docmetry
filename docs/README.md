@@ -10,5 +10,5 @@ outside Git.
 - [Dataset authoring](../plan/dataset-authoring.md)
 - [Troubleshooting](troubleshooting.md)
 - [Complete runnable workflow](../RUN.md)
-- [Codex and Claude Code workflow](../integrations/shared/docmetry-workflow.md)
+- [Codex and Claude Code skill](../integrations/shared/docmetry-eval/SKILL.md)
 - [Skill installation](../integrations/INSTALL.md)

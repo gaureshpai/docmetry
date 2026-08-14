@@ -1,33 +1,33 @@
 # Local agent integrations
 
-These integrations teach Codex and Claude Code how to use the local `docmetry`
-workflow. They generate the runtime question file, run extraction and
-deterministic evaluation, and interpret results. They do not host extraction or
-evaluation and do not make API calls unless a semantic answer adapter is
-explicitly selected.
+The shared `docmetry-eval` skill teaches Codex and Claude Code how to use the
+local `docmetry` workflow. It generates the runtime question file, runs
+extraction and deterministic evaluation, and interprets results. It does not
+host extraction or evaluation and does not make API calls unless a semantic
+answer adapter is explicitly selected.
 
 ## Codex
 
-For a personal Codex installation, copy the skill into the local skill folder:
+Install the one shared skill into Codex:
 
 ```bash
-cp -R integrations/codex/docmetry-eval ~/.codex/skills/
+cp -R integrations/shared/docmetry-eval ~/.codex/skills/
 ```
 
-For repository-local distribution, keep the source under `integrations/` and
-copy it into the target machine's Codex skills directory when needed.
+The skill runs when Codex is working in a docmetry checkout. It is not a
+standalone PDF engine.
 
 ## Claude Code
 
-For a project-local Claude Code skill:
+Install the same shared skill into Claude Code:
 
 ```bash
 mkdir -p .claude/skills
-cp -R integrations/claude-code/docmetry-eval .claude/skills/
+cp -R integrations/shared/docmetry-eval .claude/skills/
 ```
 
-The skill can also be copied into the user's Claude Code skills directory when
-the installed Claude Code version supports user-scoped skills.
+The same folder can be copied into a user-scoped Claude Code skills directory
+when supported by the installed Claude Code version.
 
 ## Dependencies
 

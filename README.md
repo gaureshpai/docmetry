@@ -113,11 +113,10 @@ and score against the question file; Codex or Claude Code creates that file.
 
 ## Agent skills
 
-The local agent integrations are documented in
-[`integrations/INSTALL.md`](integrations/INSTALL.md). They teach Codex and
-Claude Code to run the existing local workflow; they do not host PDFs or
-evaluation services. The shared instructions live in
-[`integrations/shared/docmetry-workflow.md`](integrations/shared/docmetry-workflow.md).
+The local agent skill is documented in
+[`integrations/INSTALL.md`](integrations/INSTALL.md). The same
+[`docmetry-eval` skill](integrations/shared/docmetry-eval/SKILL.md) works in
+Codex and Claude Code; it does not host PDFs or evaluation services.
 
 Stages report `PASS`, `FAIL`, or `SKIPPED`. Empty stages are `SKIPPED`, missing
 required inputs are failures, and provider or schema errors are reported in the
@@ -126,7 +125,7 @@ run output rather than treated as successful evaluations.
 To compare every provider on every PDF, use the independent benchmark runner:
 
 ```bash
-python scripts/benchmark_providers.py \
+python3 scripts/benchmark_providers.py \
   --corpus <CORPUS_DIR> \
   --output runs/provider-benchmark
 ```
@@ -158,12 +157,12 @@ my-dataset/
 
 For the primary workflow, the Codex or Claude Code skill generates question
 cases from the source PDF and extracted artifact at runtime. Store generated
-cases outside Git. The JSONL schema is documented in
-[`integrations/shared/docmetry-workflow.md`](integrations/shared/docmetry-workflow.md).
+cases outside Git. The JSONL schema is documented in the
+[`docmetry-eval` skill](integrations/shared/docmetry-eval/SKILL.md).
 
 ```bash
-cp -R integrations/codex/docmetry-eval ~/.codex/skills/
-# Or install the Claude Code skill from integrations/claude-code.
+cp -R integrations/shared/docmetry-eval ~/.codex/skills/
+# Or copy the same folder into Claude Code's skills directory.
 
 # Ask the installed skill to inspect the PDF and artifact and write:
 # <QUESTIONS_DIR>/<DOCUMENT_ID>.jsonl
